@@ -106,6 +106,11 @@ describe('landlord repair API', () => {
     return request(app.getHttpServer());
   }
 
+  it('GET /health needs no login', async () => {
+    const response = await server().get('/health').expect(200);
+    expect(response.body).toEqual({ status: 'ok' });
+  });
+
   it('TC-30 registers one landlord and rejects a second account with the same email', async () => {
     const created = await server()
       .post('/auth/register')

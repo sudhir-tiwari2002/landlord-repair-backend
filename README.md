@@ -19,6 +19,8 @@ Tests use an in-memory MongoDB and do not need that database:
 npm test
 ```
 
+The process listens on `0.0.0.0`. `GET /health` needs no login and returns `{ "status": "ok" }`.
+
 ## Landlord
 
 `POST /auth/register` and `POST /auth/login` return a bearer token. Send `Authorization: Bearer <token>` on every route below.
