@@ -6,14 +6,14 @@ export class Landlord {
   @Prop({ required: true, trim: true })
   name: string;
 
-  @Prop({ required: true, trim: true })
+  @Prop({ required: true, unique: true, trim: true })
   phone: string;
 
-  @Prop({ required: true, unique: true, lowercase: true, trim: true })
-  email: string;
+  @Prop({ unique: true, sparse: true, lowercase: true, trim: true })
+  email?: string;
 
-  @Prop({ required: true, select: false })
-  passwordHash: string;
+  @Prop({ select: false })
+  passwordHash?: string;
 }
 
 export type LandlordDocument = HydratedDocument<Landlord>;

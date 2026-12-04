@@ -1,6 +1,7 @@
 import { Transform } from 'class-transformer';
 import {
   IsEmail,
+  IsOptional,
   IsString,
   Matches,
   MaxLength,
@@ -34,14 +35,30 @@ export class RegisterDto {
 }
 
 export class LoginDto {
+  @IsOptional()
   @Transform(({ value }) =>
     typeof value === 'string' ? value.trim().toLowerCase() : value,
   )
   @IsEmail()
-  email: string;
+  @MaxLength(200)
+  email?: string;
 
+  @IsOptional()
   @IsString()
   @MinLength(1)
   @MaxLength(72)
-  password: string;
+  password?: string;
+
+  @IsOptional()
+  @Transform(trimString)
+  @IsString()
+  @MinLength(1)
+  @MaxLength(120)
+  name?: string;
+
+  @IsOptional()
+  @Transform(trimString)
+  @IsString()
+  @Matches(/^[+0-9][0-9\s-]{7,19}$/)
+  phone?: string;
 }

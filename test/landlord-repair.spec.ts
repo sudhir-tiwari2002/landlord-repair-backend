@@ -106,6 +106,26 @@ describe('landlord repair API', () => {
     return request(app.getHttpServer());
   }
 
+  it('logs in with the name and phone the web app sends', async () => {
+    const first = await server()
+      .post('/auth/login')
+      .send({ name: 'sudhir', phone: '9359425854' })
+      .expect(200);
+
+    expect(first.body.accessToken).toEqual(expect.any(String));
+    expect(first.body.landlord).toEqual({
+      id: expect.any(String),
+      name: 'sudhir',
+      phone: '9359425854',
+    });
+
+    const again = await server()
+      .post('/auth/login')
+      .send({ name: 'sudhir', phone: '9359425854' })
+      .expect(200);
+    expect(again.body.landlord.id).toBe(first.body.landlord.id);
+  });
+
   it('GET /health needs no login', async () => {
     const response = await server().get('/health').expect(200);
     expect(response.body).toEqual({ status: 'ok' });

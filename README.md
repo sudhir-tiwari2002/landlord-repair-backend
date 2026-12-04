@@ -23,7 +23,7 @@ The process listens on `0.0.0.0`. `GET /health` needs no login and returns `{ "s
 
 ## Landlord
 
-`POST /auth/register` and `POST /auth/login` return a bearer token. Send `Authorization: Bearer <token>` on every route below.
+`POST /auth/register` creates an account with name, phone, email, and password. `POST /auth/login` opens the book with `{ "name", "phone" }` and creates that landlord the first time. The same path still accepts `{ "email", "password" }` for an account that registered with an email. Both return a bearer token. Send `Authorization: Bearer <token>` on every route below.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
